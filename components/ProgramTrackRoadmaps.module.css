@@ -1,0 +1,326 @@
+.section {
+  padding: clamp(68px, 7vw, 98px) 0;
+  background:
+    radial-gradient(circle at 7% 5%, rgba(109,60,201,.06), transparent 27%),
+    radial-gradient(circle at 94% 8%, rgba(46,197,211,.07), transparent 25%),
+    linear-gradient(180deg,#fbfdff 0%,#fff 46%,#f8fbff 100%);
+}
+
+.sectionHead {
+  max-width: 860px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.sectionHead h2 {
+  margin: 12px 0 10px;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem,3.35vw,3.25rem);
+  line-height: 1.01;
+  letter-spacing: -.052em;
+  font-weight: 800;
+}
+
+.sectionHead p {
+  max-width: 70ch;
+  margin: 0 auto;
+  color: #617089;
+  font-family: var(--font-copy);
+  font-size: .94rem;
+  line-height: 1.62;
+}
+
+.trackRail {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.trackTab {
+  --tab-a:#2d7fe7;
+  --tab-b:#6554e8;
+  position: relative;
+  min-width: 0;
+  min-height: 106px;
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr);
+  gap: 11px;
+  align-items: center;
+  padding: 14px 14px;
+  border: 1px solid rgba(13,27,61,.075);
+  border-radius: 21px;
+  background: rgba(255,255,255,.9);
+  color: #53637b;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(13,27,61,.045);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.tabcode { --tab-a:#1688ee; --tab-b:#6a46ef; }
+.tabdeveloper { --tab-a:#5f50e4; --tab-b:#9b4ee8; }
+.tabrobotics { --tab-a:#08a6a0; --tab-b:#2f7ee5; }
+.tabcreator { --tab-a:#e54c9c; --tab-b:#8d47ed; }
+.tabai { --tab-a:#6c49e8; --tab-b:#d64da8; }
+
+.trackTab:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb,var(--tab-a) 22%,white);
+  box-shadow: 0 18px 38px rgba(13,27,61,.08);
+}
+
+.trackTab:focus-visible {
+  outline: 3px solid color-mix(in srgb,var(--tab-a) 28%,transparent);
+  outline-offset: 3px;
+}
+
+.trackTabActive {
+  border-color: color-mix(in srgb,var(--tab-a) 38%,white);
+  background:
+    radial-gradient(circle at 92% 8%,rgba(255,255,255,.22),transparent 30%),
+    linear-gradient(135deg,var(--tab-a),var(--tab-b));
+  color: #fff;
+  box-shadow: 0 18px 44px color-mix(in srgb,var(--tab-a) 24%,rgba(13,27,61,.08));
+}
+
+.trackTabActive::after {
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(255,255,255,.46);
+  border-radius:17px;
+  pointer-events:none;
+}
+
+.tabIcon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb,var(--tab-a) 8%,white);
+  color: var(--tab-a);
+}
+
+.trackTabActive .tabIcon {
+  background: rgba(255,255,255,.88);
+  color: var(--tab-a);
+  box-shadow: 0 10px 24px rgba(13,27,61,.12);
+}
+
+.tabCopy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tabCopy small {
+  color: #8190a6;
+  font-family: var(--font-copy);
+  font-size: .53rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+}
+
+.tabCopy strong {
+  overflow: hidden;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: .92rem;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tabCopy em {
+  color: #6f7e93;
+  font-family: var(--font-copy);
+  font-size: .55rem;
+  line-height: 1.25;
+  font-style: normal;
+  font-weight: 750;
+}
+
+.trackTabActive .tabCopy small,
+.trackTabActive .tabCopy strong,
+.trackTabActive .tabCopy em {
+  color: #fff;
+}
+
+.infographicShell {
+  --track-a:#2d7fe7;
+  --track-b:#6554e8;
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border: 1px solid rgba(13,27,61,.075);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 8% 4%,color-mix(in srgb,var(--track-a) 8%,transparent),transparent 27%),
+    radial-gradient(circle at 92% 6%,color-mix(in srgb,var(--track-b) 7%,transparent),transparent 24%),
+    rgba(255,255,255,.95);
+  box-shadow: 0 24px 64px rgba(13,27,61,.075);
+}
+
+.code { --track-a:#1688ee; --track-b:#6a46ef; }
+.developer { --track-a:#5f50e4; --track-b:#9b4ee8; }
+.robotics { --track-a:#08a6a0; --track-b:#2f7ee5; }
+.creator { --track-a:#e54c9c; --track-b:#8d47ed; }
+.ai { --track-a:#6c49e8; --track-b:#d64da8; }
+
+.activeTrackBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 50px;
+  padding: 2px 8px 12px;
+}
+
+.activeTrackBar > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+
+.activeTrackBar span {
+  color: var(--track-a);
+  font-family: var(--font-copy);
+  font-size: .57rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+}
+
+.activeTrackBar strong {
+  color: var(--navy);
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  letter-spacing: -.025em;
+}
+
+.activeTrackBar small {
+  color: #708097;
+  font-family: var(--font-copy);
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.activeTrackBar em {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb,var(--track-a) 7%,white);
+  color: color-mix(in srgb,var(--track-a) 82%,#0d1b3d);
+  font-family: var(--font-copy);
+  font-size: .58rem;
+  font-style: normal;
+  font-weight: 850;
+}
+
+.imageViewport {
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(13,27,61,.06);
+  background: #fff;
+}
+
+.infographicImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+
+.mobileHint {
+  display: none;
+  margin: 0 0 9px;
+  color: #6e7c92;
+  font-family: var(--font-copy);
+  font-size: .68rem;
+  font-weight: 750;
+}
+
+@media (max-width: 1080px) {
+  .trackRail {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding: 54px 0 70px;
+  }
+
+  .sectionHead {
+    margin-bottom: 22px;
+    text-align: left;
+  }
+
+  .sectionHead p {
+    margin-left: 0;
+  }
+
+  .trackRail {
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+    padding: 3px 1px 8px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .trackTab {
+    flex: 0 0 210px;
+    min-height: 92px;
+    scroll-snap-align: start;
+  }
+
+  .infographicShell {
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .activeTrackBar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 4px 10px;
+  }
+
+  .activeTrackBar em {
+    align-self: flex-start;
+  }
+
+  .mobileHint {
+    display: block;
+    padding-left: 4px;
+  }
+
+  .imageViewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-radius: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .infographicImage {
+    width: 1000px;
+    max-width: none;
+    height: auto;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackTab {
+    transition: none;
+  }
+
+  .trackTab:hover {
+    transform: none;
+  }
+}

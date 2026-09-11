@@ -1,0 +1,32 @@
+export const mentorProfiles = [
+  {
+    slug: "vaishali-nimbalkar",
+    initials: "VN",
+    name: "Vaishali Nimbalkar",
+    role: "STEM & Technology Mentor",
+    worksWith: "School-age learners across coding, robotics and project work",
+    focus: ["Coding", "Robotics", "Projects"],
+    approach: "Help students understand the idea first, then give them enough space to try, make mistakes and explain what they changed.",
+    tone: "purple",
+  },
+  {
+    slug: "deepanshu-arya",
+    initials: "DA",
+    name: "Deepanshu Arya",
+    role: "Robotics & Maker Mentor",
+    worksWith: "Hands-on electronics, Arduino, physical computing and maker projects",
+    focus: ["Arduino", "Electronics", "IoT"],
+    approach: "Treat wiring and debugging as part of the learning—not something to hide by giving students a finished answer.",
+    tone: "teal",
+  },
+  {
+    slug: "academic-team",
+    initials: "RX",
+    name: "Robotronix™ Academic Team",
+    role: "Curriculum & Learning Support",
+    worksWith: "Program pathways, curriculum design, assessment and next-step guidance",
+    focus: ["Pathways", "Assessment", "Guidance"],
+    approach: "Make sure a course leads somewhere useful and that the next recommendation reflects readiness, not just age or course completion.",
+    tone: "orange",
+  },
+] as const;

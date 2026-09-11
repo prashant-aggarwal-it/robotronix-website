@@ -1,0 +1,18 @@
+[build]
+  command = "npm run netlify:build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NETLIFY_NEXT_SKEW_PROTECTION = "true"
+
+# Keep one canonical public host for SEO and analytics consistency.
+[[redirects]]
+  from = "https://robotronixstemlab.com/*"
+  to = "https://www.robotronixstemlab.com/:splat"
+  status = 301
+  force = true
+
+# Netlify detects modern Next.js automatically and supplies the OpenNext
+# adapter. Do not pin @netlify/plugin-nextjs unless a future compatibility
+# issue specifically requires it.
