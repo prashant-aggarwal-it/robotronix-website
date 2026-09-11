@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -129,7 +130,11 @@ export function ProgramsSection() {
           text="Choose your child’s grade and what they’d like to explore. We’ll show the most suitable starting options — so you don’t have to guess."
           align="center"
         />
-        <div className="home-program-finder-immediate-v688"><ProgramFinder compact /></div>
+        <div className="home-program-finder-immediate-v688">
+          <Suspense fallback={<div className="program-finder program-finder--compact" aria-hidden="true" />}>
+            <ProgramFinder compact />
+          </Suspense>
+        </div>
       </div>
     </section>
   );

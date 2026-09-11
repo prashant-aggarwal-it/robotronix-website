@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Code, Lightbulb, Robot, Sparkles } from "@/components/Icons";
@@ -58,7 +59,9 @@ export default async function ProgramsPage({ searchParams }: { searchParams: Pro
       <section id="program-finder" className="section programs-finder-page">
         <div className="container">
           <SectionHeader eyebrow="For parents • Program Finder" title="Find the right starting point for your child" text="Explore the bigger picture above, then narrow the best fit by grade and interest. Matching programs update automatically so you can compare suitable options without guessing." />
-          <ProgramFinder initialGrade={initialGrade} initialSkill={initialSkill} />
+          <Suspense fallback={<div className="program-finder program-finder--full" aria-hidden="true" />}>
+            <ProgramFinder initialGrade={initialGrade} initialSkill={initialSkill} />
+          </Suspense>
         </div>
       </section>
 
