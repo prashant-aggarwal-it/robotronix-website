@@ -15,6 +15,7 @@ export const site = {
 
 export const navItems = [
   { label: "Programs", href: "/programs", hasMegaMenu: true },
+  { label: "Products", href: "/products" },
   { label: "Maker Lab", href: "/maker-lab" },
   { label: "For Schools", href: "/schools" },
   { label: "Preschools", href: "/preschools" },

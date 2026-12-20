@@ -21,6 +21,7 @@ export function Footer() {
         <div>
           <h3>Explore</h3>
           <Link href="/programs">Programs</Link>
+          <Link href="/products">Products</Link>
           <Link href="/maker-lab">Maker Lab</Link>
           <Link href="/schools">For Schools</Link>
           <Link href="/preschools">Preschools</Link>

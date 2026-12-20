@@ -1,3 +1,4 @@
+import { productPages } from "@/data/products";
 import type { MetadataRoute } from "next";
 import { programs } from "@/data/programs";
 import { site } from "@/data/site";
@@ -6,6 +7,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     ["", 1, "weekly"],
     ["/programs", .9, "weekly"],
+    ["/products", .9, "weekly"],
+    ...productPages.map(({ slug }) => [`/products/${slug}`, .85, "weekly"] as const),
     ["/maker-lab", .85, "monthly"],
     ["/schools", .85, "monthly"],
     ["/preschools", .85, "monthly"],
