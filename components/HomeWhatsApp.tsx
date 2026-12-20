@@ -10,7 +10,7 @@ export function HomeWhatsApp() {
   const pathname = usePathname();
   const href = `${site.whatsappHref}?text=${encodeURIComponent(whatsappMessage)}`;
 
-  if (pathname === "/book-demo") return null;
+  if (pathname === "/book-demo" || pathname.startsWith("/products")) return null;
 
   return (
     <a

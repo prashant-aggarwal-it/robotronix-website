@@ -18,7 +18,8 @@ const source = files.map((file) => fs.readFileSync(file, "utf8")).join("\n");
 const failures = [];
 
 const formCount = (source.match(/<form\b/g) || []).length;
-if (formCount !== 1) failures.push(`Expected exactly one visible <form>, found ${formCount}.`);
+const orderForms = fs.readFileSync(path.join(root, "components","products","Order.tsx"), "utf8").match(/<form\b/g) || [];
+if (orderForms.length !== 1 || formCount !== 2) failures.push(`Expected one enquiry and one product order form, found ${formCount}.`);
 
 const enquiryRenderCount = (source.match(/<UniversalEnquiryForm\b/g) || []).length;
 if (enquiryRenderCount !== 1) failures.push(`Expected one UniversalEnquiryForm render, found ${enquiryRenderCount}.`);
